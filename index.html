@@ -1,0 +1,1734 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizGO IA - Validation d'Idées Business</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed',
+                        secondary: '#6d28d9',
+                        accent: '#8b5cf6'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'gradient': 'gradient 15s ease infinite',
+                        'slide-up': 'slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'slide-in-left': 'slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'slide-in-right': 'slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'scale-in': 'scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body { 
+            background: linear-gradient(-45deg, #2d1b69, #4c1d95, #5b21b6, #6d28d9);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+
+        .gradient-bg { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 300% 300%;
+            animation: gradient 10s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .glass-morphism { 
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(139, 92, 246, 0.2);
+        }
+
+        .premium-card {
+            background: linear-gradient(145deg, rgba(30, 30, 46, 0.9), rgba(42, 42, 62, 0.9));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(139, 92, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-card:hover::before {
+            left: 100%;
+        }
+
+        .premium-hover { 
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .premium-hover:hover { 
+            transform: translateY(-12px) rotateX(5deg) rotateY(5deg) scale(1.03);
+            box-shadow: 
+                0 40px 80px rgba(139, 92, 246, 0.4),
+                0 0 0 1px rgba(139, 92, 246, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 5px rgba(139, 92, 246, 0.8),
+                0 0 10px rgba(139, 92, 246, 0.6),
+                0 0 15px rgba(139, 92, 246, 0.4),
+                0 0 20px rgba(139, 92, 246, 0.2);
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+
+        .holographic-text {
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+            font-weight: 900;
+        }
+
+        .premium-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(102, 126, 234, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-button:hover::before {
+            left: 100%;
+        }
+
+        .premium-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(102, 126, 234, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .premium-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .floating-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        .orb:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 60%;
+            animation-delay: 8s;
+        }
+
+        .progress-premium {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 300% 100%;
+            animation: gradient 3s ease infinite;
+            box-shadow: 
+                0 4px 20px rgba(102, 126, 234, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: slide-in-right 2s ease-in-out infinite;
+        }
+
+        .nav-premium {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-item {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+
+        .nav-item:hover {
+            color: #8b5cf6;
+            transform: translateY(-2px);
+        }
+
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+            transition: all 0.3s ease;
+        }
+
+        .particle-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(139, 92, 246, 0.3), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(167, 139, 250, 0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(196, 181, 253, 0.3), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(139, 92, 246, 0.2), transparent);
+            background-repeat: repeat;
+            background-size: 150px 100px;
+            animation: float 20s linear infinite;
+        }
+
+        .form-field {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .form-field:focus {
+            border-color: rgba(139, 92, 246, 0.8);
+            box-shadow: 
+                0 0 0 4px rgba(139, 92, 246, 0.2),
+                0 10px 30px rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-field::placeholder {
+            color: rgba(156, 163, 175, 0.7);
+        }
+
+        .icon-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .icon-bounce {
+            animation: bounce-slow 2s infinite;
+        }
+
+        .icon-spin {
+            animation: spin-slow 8s linear infinite;
+        }
+
+        .icon-wiggle {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        .stagger-animation > * {
+            opacity: 0;
+            animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+        .stagger-animation > *:nth-child(6) { animation-delay: 0.6s; }
+
+        .slide-up-button {
+            animation: slideUpFromBottom 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s both;
+        }
+
+        @keyframes slideUpFromBottom {
+            from { 
+                opacity: 0; 
+                transform: translateY(100px) scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .modal-backdrop {
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: loading-dots 1.5s infinite;
+        }
+
+        @keyframes loading-dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        .premium-shadow {
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(139, 92, 246, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .premium-shadow:hover {
+            box-shadow: 
+                0 30px 60px rgba(139, 92, 246, 0.4),
+                0 0 0 1px rgba(139, 92, 246, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .section {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .section-enter {
+            animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (max-width: 768px) {
+            .premium-hover:hover {
+                transform: translateY(-8px) scale(1.02);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation Premium -->
+    <nav class="nav-premium shadow-2xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-4xl font-black text-white">BizGO IA</h1>
+                    </div>
+                    <div class="hidden md:block ml-16">
+                        <div class="flex items-baseline space-x-12">
+                            <button onclick="showSection('dashboard')" class="nav-item active text-purple-300 px-6 py-4 text-sm font-bold hover:text-white transition-all duration-300">
+                                Dashboard
+                            </button>
+                            <button onclick="showSection('validation')" class="nav-item text-gray-300 hover:text-purple-300 px-6 py-4 text-sm font-bold transition-all duration-300">
+                                Validation
+                            </button>
+                            <button onclick="showSection('ideas')" class="nav-item text-gray-300 hover:text-purple-300 px-6 py-4 text-sm font-bold transition-all duration-300">
+                                Mes Idées
+                            </button>
+                            <button onclick="showSection('analytics')" class="nav-item text-gray-300 hover:text-purple-300 px-6 py-4 text-sm font-bold transition-all duration-300">
+                                Analytics
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="glass-morphism px-8 py-4 rounded-full text-sm font-bold text-white neon-text">
+                        <span class="icon-bounce inline-block mr-2">👤</span> Utilisateur Pro
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="section section-enter">
+        <!-- Hero Section Ultra Premium -->
+        <div class="gradient-bg text-white py-32 relative">
+            <div class="floating-orbs">
+                <div class="orb"></div>
+                <div class="orb"></div>
+                <div class="orb"></div>
+            </div>
+            <div class="particle-bg"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="stagger-animation">
+                    <h1 class="text-6xl md:text-8xl font-black mb-12 leading-tight">
+                        Validez vos idées business 
+                        <span class="holographic-text block mt-4">avec l'IA</span>
+                    </h1>
+                    <p class="text-2xl md:text-4xl mb-16 opacity-90 font-light max-w-5xl mx-auto leading-relaxed">
+                        Analysez le potentiel de vos projets entrepreneuriaux en quelques minutes grâce à notre intelligence artificielle de pointe
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-8 justify-center items-center mb-20">
+                        <button onclick="showSection('validation')" class="premium-button px-16 py-6 rounded-3xl text-2xl font-black text-white shadow-2xl slide-up-button">
+                            Commencer l'analyse
+                        </button>
+                        <button class="glass-morphism px-12 py-5 rounded-2xl text-xl font-bold text-white hover:bg-white hover:bg-opacity-10 transition-all duration-500 premium-hover">
+                            <span class="icon-float inline-block mr-3">📖</span> Voir la démo
+                        </button>
+                    </div>
+                    
+                    <!-- Floating Stats Premium -->
+                    <div class="grid grid-cols-3 gap-12 max-w-4xl mx-auto">
+                        <div class="glass-morphism p-8 rounded-3xl text-center premium-hover">
+                            <div class="text-5xl font-black holographic-text stats-counter">500+</div>
+                            <div class="text-lg opacity-80 font-medium mt-2">Idées analysées</div>
+                        </div>
+                        <div class="glass-morphism p-8 rounded-3xl text-center premium-hover">
+                            <div class="text-5xl font-black holographic-text stats-counter">92%</div>
+                            <div class="text-lg opacity-80 font-medium mt-2">Taux de précision</div>
+                        </div>
+                        <div class="glass-morphism p-8 rounded-3xl text-center premium-hover">
+                            <div class="text-5xl font-black holographic-text stats-counter">3min</div>
+                            <div class="text-lg opacity-80 font-medium mt-2">Temps moyen</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards Ultra Premium -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-20 stagger-animation">
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-700 p-6 rounded-3xl group-hover:scale-125 transition-transform duration-500 icon-bounce">
+                            <span class="text-4xl">💡</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-sm font-bold uppercase tracking-wider">Total</p>
+                            <p class="text-4xl font-black text-white stats-counter" id="ideas-count">12</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-4">Idées analysées</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-3 shadow-inner">
+                        <div class="progress-premium h-3 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+                
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-6 rounded-3xl group-hover:scale-125 transition-transform duration-500 icon-bounce">
+                            <span class="text-4xl">✅</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-sm font-bold uppercase tracking-wider">Succès</p>
+                            <p class="text-4xl font-black text-green-400 stats-counter" id="validated-count">8</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-4">Validées</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-3 shadow-inner">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-500 h-3 rounded-full progress-premium" style="width: 67%"></div>
+                    </div>
+                </div>
+                
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="bg-gradient-to-br from-yellow-500 to-orange-600 p-6 rounded-3xl group-hover:scale-125 transition-transform duration-500 icon-wiggle">
+                            <span class="text-4xl">⚠️</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-sm font-bold uppercase tracking-wider">En cours</p>
+                            <p class="text-4xl font-black text-yellow-400 stats-counter" id="pending-count">3</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-4">À améliorer</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-3 shadow-inner">
+                        <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-3 rounded-full progress-premium" style="width: 25%"></div>
+                    </div>
+                </div>
+                
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="bg-gradient-to-br from-red-500 to-red-700 p-6 rounded-3xl group-hover:scale-125 transition-transform duration-500 icon-float">
+                            <span class="text-4xl">❌</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-sm font-bold uppercase tracking-wider">Rejetées</p>
+                            <p class="text-4xl font-black text-red-400 stats-counter" id="rejected-count">1</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-4">Non viables</h3>
+                    <div class="w-full bg-gray-700 rounded-full h-3 shadow-inner">
+                        <div class="bg-gradient-to-r from-red-500 to-red-600 h-3 rounded-full progress-premium" style="width: 8%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Ideas Premium -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-7xl font-black text-white mb-6">
+                    Vos <span class="holographic-text">dernières créations</span>
+                </h2>
+                <p class="text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Découvrez l'évolution de vos idées business et leurs performances exceptionnelles
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 stagger-animation" id="recent-ideas">
+                <!-- Ideas will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Validation Section Premium -->
+    <div id="validation" class="section hidden">
+        <div class="min-h-screen py-16 relative">
+            <div class="floating-orbs">
+                <div class="orb"></div>
+                <div class="orb"></div>
+                <div class="orb"></div>
+            </div>
+            <div class="particle-bg"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 stagger-animation">
+                    <h2 class="text-5xl md:text-7xl font-black text-white mb-8">
+                        Validation d'Idée <span class="holographic-text">Business</span>
+                    </h2>
+                    <p class="text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                        Notre IA de pointe analyse votre projet sous tous les angles pour vous donner un score de viabilité ultra-précis
+                    </p>
+                </div>
+                
+                <div class="premium-card rounded-3xl shadow-2xl p-16 border-2 border-purple-500/40 premium-shadow">
+                    <!-- Progress Bar Premium -->
+                    <div class="mb-16">
+                        <div class="flex justify-between text-2xl font-black text-gray-300 mb-6">
+                            <span class="neon-text">🎯 Progression de l'analyse</span>
+                            <span id="progress-text" class="holographic-text">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-6 shadow-inner premium-shadow">
+                            <div id="progress-bar" class="progress-premium h-6 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400 mt-4 font-semibold">
+                            <span>Informations de base</span>
+                            <span>Marché</span>
+                            <span>Concurrence</span>
+                            <span>Modèle économique</span>
+                        </div>
+                    </div>
+
+                    <!-- Validation Form Premium -->
+                    <form id="validation-form" class="space-y-8">
+                        <!-- Step 1: Basic Info -->
+                        <div class="step" id="step-1">
+                            <div class="glass-morphism p-12 rounded-3xl mb-12 premium-shadow">
+                                <h3 class="text-3xl font-black mb-8 text-white flex items-center">
+                                    <span class="bg-gradient-to-r from-purple-500 to-purple-700 p-4 rounded-2xl mr-6 icon-bounce">📋</span>
+                                    Informations de base
+                                </h3>
+                                <div class="space-y-8">
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Nom de votre idée *</label>
+                                        <input type="text" id="idea-name" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium" placeholder="Ex: Application de livraison de repas écologique" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Description courte *</label>
+                                        <textarea id="idea-description" rows="5" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium resize-none" placeholder="Décrivez votre idée en quelques phrases percutantes..." required></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Secteur d'activité *</label>
+                                        <select id="sector" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium" required>
+                                            <option value="">🎯 Sélectionnez un secteur</option>
+                                            <option value="tech">💻 Technologie</option>
+                                            <option value="ecommerce">🛒 E-commerce</option>
+                                            <option value="service">🤝 Services</option>
+                                            <option value="food">🍽️ Alimentation</option>
+                                            <option value="health">🏥 Santé</option>
+                                            <option value="education">📚 Éducation</option>
+                                            <option value="finance">💰 Finance</option>
+                                            <option value="other">🌟 Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Market Analysis -->
+                        <div class="step hidden" id="step-2">
+                            <div class="glass-morphism p-12 rounded-3xl mb-12 premium-shadow">
+                                <h3 class="text-3xl font-black mb-8 text-white flex items-center">
+                                    <span class="bg-gradient-to-r from-blue-500 to-cyan-600 p-4 rounded-2xl mr-6 icon-wiggle">🎯</span>
+                                    Analyse du marché
+                                </h3>
+                                <div class="space-y-8">
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Qui est votre cible principale ? *</label>
+                                        <textarea id="target-audience" rows="4" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium resize-none" placeholder="Ex: Jeunes professionnels de 25-35 ans vivant en ville..." required></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Quel problème résolvez-vous ? *</label>
+                                        <textarea id="problem-solved" rows="4" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium resize-none" placeholder="Décrivez le problème que votre idée résout..." required></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Taille du marché estimée</label>
+                                        <select id="market-size" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium">
+                                            <option value="">Sélectionnez une taille</option>
+                                            <option value="local">Local (< 10k personnes)</option>
+                                            <option value="regional">Régional (10k - 100k)</option>
+                                            <option value="national">National (100k - 1M)</option>
+                                            <option value="international">International (> 1M)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Competition -->
+                        <div class="step hidden" id="step-3">
+                            <div class="glass-morphism p-12 rounded-3xl mb-12 premium-shadow">
+                                <h3 class="text-3xl font-black mb-8 text-white flex items-center">
+                                    <span class="bg-gradient-to-r from-yellow-500 to-orange-600 p-4 rounded-2xl mr-6 icon-spin">🏆</span>
+                                    Concurrence
+                                </h3>
+                                <div class="space-y-8">
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Principaux concurrents</label>
+                                        <textarea id="competitors" rows="4" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium resize-none" placeholder="Listez vos principaux concurrents et leurs points forts..."></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Votre avantage concurrentiel *</label>
+                                        <textarea id="competitive-advantage" rows="4" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium resize-none" placeholder="Qu'est-ce qui vous différencie de la concurrence ?" required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Business Model -->
+                        <div class="step hidden" id="step-4">
+                            <div class="glass-morphism p-12 rounded-3xl mb-12 premium-shadow">
+                                <h3 class="text-3xl font-black mb-8 text-white flex items-center">
+                                    <span class="bg-gradient-to-r from-green-500 to-emerald-600 p-4 rounded-2xl mr-6 icon-float">💰</span>
+                                    Modèle économique
+                                </h3>
+                                <div class="space-y-8">
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Comment allez-vous générer des revenus ? *</label>
+                                        <select id="revenue-model" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium" required>
+                                            <option value="">Sélectionnez un modèle</option>
+                                            <option value="subscription">Abonnement</option>
+                                            <option value="one-time">Vente unique</option>
+                                            <option value="commission">Commission</option>
+                                            <option value="advertising">Publicité</option>
+                                            <option value="freemium">Freemium</option>
+                                            <option value="marketplace">Marketplace</option>
+                                            <option value="other">Autre</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Budget initial estimé</label>
+                                        <select id="initial-budget" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium">
+                                            <option value="">Sélectionnez un budget</option>
+                                            <option value="0-1k">0 - 1 000€</option>
+                                            <option value="1k-5k">1 000 - 5 000€</option>
+                                            <option value="5k-20k">5 000 - 20 000€</option>
+                                            <option value="20k-50k">20 000 - 50 000€</option>
+                                            <option value="50k+">Plus de 50 000€</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xl font-black text-gray-200 mb-4">Délai de mise sur le marché souhaité</label>
+                                        <select id="time-to-market" class="form-field w-full px-8 py-6 text-white rounded-3xl text-xl font-medium">
+                                            <option value="">Sélectionnez un délai</option>
+                                            <option value="1-3months">1-3 mois</option>
+                                            <option value="3-6months">3-6 mois</option>
+                                            <option value="6-12months">6-12 mois</option>
+                                            <option value="12months+">Plus de 12 mois</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons Premium -->
+                        <div class="flex justify-between items-center pt-12">
+                            <button type="button" id="prev-btn" onclick="previousStep()" class="glass-dark px-12 py-5 text-gray-300 rounded-3xl hover:bg-gray-500/20 transition-all duration-500 font-black text-xl premium-hover hidden">
+                                ← Précédent
+                            </button>
+                            <button type="button" id="next-btn" onclick="nextStep()" class="premium-button px-16 py-5 rounded-3xl text-xl font-black text-white ml-auto shadow-2xl">
+                                Suivant →
+                            </button>
+                            <button type="submit" id="submit-btn" class="px-20 py-5 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-3xl hover:from-green-600 hover:to-emerald-700 transition-all duration-500 ml-auto hidden font-black text-xl shadow-2xl premium-hover">
+                                <span class="icon-wiggle inline-block mr-3">🚀</span> Analyser mon idée
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ideas List Section Premium -->
+    <div id="ideas" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
+            <div class="floating-orbs">
+                <div class="orb"></div>
+                <div class="orb"></div>
+            </div>
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-5xl font-black holographic-text">Mes Idées Business</h2>
+                <button onclick="showSection('validation')" class="premium-button text-white px-8 py-4 rounded-2xl font-bold text-lg">
+                    <span class="icon-wiggle inline-block mr-2">➕</span> Nouvelle idée
+                </button>
+            </div>
+            
+            <!-- Filter Tabs Premium -->
+            <div class="flex space-x-2 mb-12 glass-dark p-2 rounded-2xl w-fit premium-shadow">
+                <button onclick="filterIdeas('all')" class="filter-tab active px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300">Toutes</button>
+                <button onclick="filterIdeas('validated')" class="filter-tab px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300">Validées</button>
+                <button onclick="filterIdeas('pending')" class="filter-tab px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300">À améliorer</button>
+                <button onclick="filterIdeas('rejected')" class="filter-tab px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300">Non viables</button>
+            </div>
+
+            <!-- Ideas Grid Premium -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 stagger-animation" id="ideas-grid">
+                <!-- Ideas will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Section Premium -->
+    <div id="analytics" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
+            <div class="floating-orbs">
+                <div class="orb"></div>
+                <div class="orb"></div>
+            </div>
+            <h2 class="text-5xl font-black holographic-text mb-12">Analytics & Insights</h2>
+            
+            <!-- Analytics Cards Premium -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 stagger-animation">
+                <div class="premium-card rounded-3xl shadow-2xl p-8 premium-hover">
+                    <h3 class="text-xl font-black text-white mb-4">Taux de réussite</h3>
+                    <div class="text-4xl font-black holographic-text mb-4">67%</div>
+                    <p class="text-sm text-gray-400 font-medium">8 idées validées sur 12</p>
+                </div>
+                <div class="premium-card rounded-3xl shadow-2xl p-8 premium-hover">
+                    <h3 class="text-xl font-black text-white mb-4">Secteur favori</h3>
+                    <div class="text-3xl font-black holographic-text mb-4">Tech</div>
+                    <p class="text-sm text-gray-400 font-medium">5 idées dans ce secteur</p>
+                </div>
+                <div class="premium-card rounded-3xl shadow-2xl p-8 premium-hover">
+                    <h3 class="text-xl font-black text-white mb-4">Score moyen</h3>
+                    <div class="text-4xl font-black holographic-text mb-4">7.2/10</div>
+                    <p class="text-sm text-gray-400 font-medium">Très bon potentiel</p>
+                </div>
+                <div class="premium-card rounded-3xl shadow-2xl p-8 premium-hover">
+                    <h3 class="text-xl font-black text-white mb-4">Temps moyen</h3>
+                    <div class="text-3xl font-black holographic-text mb-4">8 min</div>
+                    <p class="text-sm text-gray-400 font-medium">Par validation</p>
+                </div>
+            </div>
+
+            <!-- Charts Premium -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover">
+                    <h3 class="text-2xl font-black text-white mb-8">Répartition par secteur</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 font-semibold">Technologie</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-40 bg-gray-700 rounded-full h-3">
+                                    <div class="progress-premium h-3 rounded-full" style="width: 42%"></div>
+                                </div>
+                                <span class="text-lg font-black holographic-text">42%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 font-semibold">E-commerce</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-40 bg-gray-700 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full progress-premium" style="width: 25%"></div>
+                                </div>
+                                <span class="text-lg font-black holographic-text">25%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 font-semibold">Services</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-40 bg-gray-700 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-3 rounded-full progress-premium" style="width: 17%"></div>
+                                </div>
+                                <span class="text-lg font-black holographic-text">17%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 font-semibold">Autres</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-40 bg-gray-700 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-3 rounded-full progress-premium" style="width: 16%"></div>
+                                </div>
+                                <span class="text-lg font-black holographic-text">16%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover">
+                    <h3 class="text-2xl font-black text-white mb-8">Évolution mensuelle</h3>
+                    <div class="text-center py-16 text-gray-400">
+                        <div class="text-8xl mb-6 icon-bounce">📊</div>
+                        <p class="text-xl font-semibold mb-2">Graphique d'évolution des validations</p>
+                        <p class="text-lg mt-4 holographic-text font-black">Tendance positive : +23% ce mois</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal Premium -->
+    <div id="results-modal" class="fixed inset-0 modal-backdrop hidden z-50 flex items-center justify-center p-4">
+        <div class="modal-content rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto premium-shadow">
+            <div class="p-12">
+                <div class="text-center mb-12">
+                    <div class="text-8xl mb-6 icon-bounce" id="result-emoji">🎉</div>
+                    <h2 class="text-4xl font-black text-gray-900 mb-4" id="result-title">Analyse terminée !</h2>
+                    <p class="text-xl text-gray-600 font-medium" id="result-subtitle">Voici l'évaluation de votre idée business</p>
+                </div>
+
+                <!-- Score Circle Premium -->
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center justify-center w-40 h-40 rounded-full border-8 border-purple-500 bg-gradient-to-br from-purple-50 to-purple-100 premium-shadow">
+                        <span class="text-5xl font-black holographic-text" id="final-score">8.5</span>
+                        <span class="text-2xl text-purple-600 font-black">/10</span>
+                    </div>
+                    <p class="mt-6 text-2xl font-black holographic-text" id="score-label">Excellent potentiel</p>
+                </div>
+
+                <!-- Analysis Results Premium -->
+                <div class="space-y-8" id="analysis-results">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+
+                <!-- Action Buttons Premium -->
+                <div class="flex justify-center space-x-6 mt-12">
+                    <button onclick="closeModal()" class="px-10 py-4 bg-gray-300 text-gray-700 rounded-2xl hover:bg-gray-400 transition-all duration-300 font-bold text-lg">
+                        Fermer
+                    </button>
+                    <button onclick="saveIdea()" class="premium-button px-10 py-4 text-white rounded-2xl font-bold text-lg">
+                        <span class="icon-bounce inline-block mr-2">💾</span> Sauvegarder l'idée
+                    </button>
+                    <button onclick="showSection('validation'); closeModal(); resetForm();" class="px-10 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 font-bold text-lg premium-hover">
+                        <span class="icon-wiggle inline-block mr-2">➕</span> Nouvelle analyse
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let totalSteps = 4;
+        let currentIdea = null;
+        let ideas = JSON.parse(localStorage.getItem('bizgo-ideas') || '[]');
+
+        // Sample ideas for demo
+        if (ideas.length === 0) {
+            ideas = [
+                {
+                    id: 1,
+                    name: "EcoDelivery",
+                    description: "Service de livraison écologique à vélo électrique pour réduire l'empreinte carbone",
+                    sector: "tech",
+                    status: "validated",
+                    score: 8.5,
+                    date: "2024-01-15",
+                    targetAudience: "Urbains soucieux de l'environnement",
+                    problem: "Pollution liée aux livraisons traditionnelles"
+                },
+                {
+                    id: 2,
+                    name: "StudyBuddy",
+                    description: "Plateforme de tutorat en ligne peer-to-peer avec IA adaptative",
+                    sector: "education",
+                    status: "validated",
+                    score: 7.8,
+                    date: "2024-01-10",
+                    targetAudience: "Étudiants universitaires",
+                    problem: "Difficulté d'accès au tutorat abordable"
+                },
+                {
+                    id: 3,
+                    name: "LocalFresh",
+                    description: "Marketplace de produits locaux frais avec traçabilité blockchain",
+                    sector: "food",
+                    status: "pending",
+                    score: 6.2,
+                    date: "2024-01-08",
+                    targetAudience: "Familles conscientes de leur alimentation",
+                    problem: "Manque d'accès aux produits locaux"
+                }
+            ];
+            localStorage.setItem('bizgo-ideas', JSON.stringify(ideas));
+        }
+
+        // Enhanced navigation with animations
+        function showSection(sectionName) {
+            // Hide all sections with fade out
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.classList.add('hidden');
+                }, 300);
+            });
+            
+            // Show selected section with fade in
+            setTimeout(() => {
+                const targetSection = document.getElementById(sectionName);
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('section-enter');
+                targetSection.style.opacity = '1';
+                targetSection.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Update navigation with enhanced animations
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('active', 'text-purple-300');
+                btn.classList.add('text-gray-300');
+            });
+            
+            if (event && event.target) {
+                event.target.classList.remove('text-gray-300');
+                event.target.classList.add('active', 'text-purple-300');
+            }
+
+            // Load section-specific content
+            if (sectionName === 'dashboard') {
+                setTimeout(() => loadDashboard(), 400);
+            } else if (sectionName === 'ideas') {
+                setTimeout(() => loadIdeasList(), 400);
+            }
+        }
+
+        // Enhanced dashboard functions
+        function loadDashboard() {
+            updateStats();
+            loadRecentIdeas();
+            animateCounters();
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : counter.textContent.includes('min') ? 'min' : counter.textContent.includes('+') ? '+' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + (counter.textContent.includes('%') ? '%' : counter.textContent.includes('min') ? 'min' : counter.textContent.includes('+') ? '+' : '');
+                    }
+                }, 50);
+            });
+        }
+
+        function updateStats() {
+            const validated = ideas.filter(idea => idea.status === 'validated').length;
+            const pending = ideas.filter(idea => idea.status === 'pending').length;
+            const rejected = ideas.filter(idea => idea.status === 'rejected').length;
+            
+            document.getElementById('ideas-count').textContent = ideas.length;
+            document.getElementById('validated-count').textContent = validated;
+            document.getElementById('pending-count').textContent = pending;
+            document.getElementById('rejected-count').textContent = rejected;
+        }
+
+        function loadRecentIdeas() {
+            const recentIdeas = ideas.slice(-3).reverse();
+            const container = document.getElementById('recent-ideas');
+            
+            container.innerHTML = recentIdeas.map((idea, index) => `
+                <div class="premium-card rounded-3xl shadow-2xl p-10 premium-hover group relative overflow-hidden" style="animation-delay: ${index * 0.2}s">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-purple-500/30 to-transparent rounded-full -mr-20 -mt-20"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-8">
+                            <h3 class="text-3xl font-black text-white group-hover:text-purple-300 transition-colors duration-500">${idea.name}</h3>
+                            <span class="glass-morphism px-6 py-3 rounded-full text-sm font-black ${getStatusColor(idea.status)}">${getStatusBadge(idea.status)}</span>
+                        </div>
+                        <p class="text-gray-300 mb-8 leading-relaxed text-lg">${idea.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-400 font-bold">${formatDate(idea.date)}</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="text-right">
+                                    <div class="text-3xl font-black holographic-text">${idea.score}/10</div>
+                                    <div class="text-xs text-gray-400 font-semibold">Score IA</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Enhanced validation form functions
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    // Animate current step out
+                    const currentStepEl = document.getElementById(`step-${currentStep}`);
+                    currentStepEl.style.transform = 'translateX(-100%)';
+                    currentStepEl.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        currentStepEl.classList.add('hidden');
+                        currentStep++;
+                        
+                        // Animate next step in
+                        const nextStepEl = document.getElementById(`step-${currentStep}`);
+                        nextStepEl.classList.remove('hidden');
+                        nextStepEl.style.transform = 'translateX(100%)';
+                        nextStepEl.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            nextStepEl.style.transform = 'translateX(0)';
+                            nextStepEl.style.opacity = '1';
+                        }, 50);
+                        
+                        updateProgress();
+                        updateButtons();
+                    }, 300);
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                // Animate current step out
+                const currentStepEl = document.getElementById(`step-${currentStep}`);
+                currentStepEl.style.transform = 'translateX(100%)';
+                currentStepEl.style.opacity = '0';
+                
+                setTimeout(() => {
+                    currentStepEl.classList.add('hidden');
+                    currentStep--;
+                    
+                    // Animate previous step in
+                    const prevStepEl = document.getElementById(`step-${currentStep}`);
+                    prevStepEl.classList.remove('hidden');
+                    prevStepEl.style.transform = 'translateX(-100%)';
+                    prevStepEl.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        prevStepEl.style.transform = 'translateX(0)';
+                        prevStepEl.style.opacity = '1';
+                    }, 50);
+                    
+                    updateProgress();
+                    updateButtons();
+                }, 300);
+            }
+        }
+
+        function validateCurrentStep() {
+            const step = document.getElementById(`step-${currentStep}`);
+            const requiredFields = step.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#ef4444';
+                    field.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.2)';
+                    isValid = false;
+                    
+                    // Add shake animation
+                    field.style.animation = 'wiggle 0.5s ease-in-out';
+                    setTimeout(() => {
+                        field.style.animation = '';
+                    }, 500);
+                } else {
+                    field.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                    field.style.boxShadow = '';
+                }
+            });
+
+            if (!isValid) {
+                // Show error with animation
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-2xl font-bold z-50 premium-shadow';
+                errorMsg.textContent = '⚠️ Veuillez remplir tous les champs obligatoires';
+                errorMsg.style.animation = 'slide-in-right 0.5s ease-out';
+                document.body.appendChild(errorMsg);
+                
+                setTimeout(() => {
+                    errorMsg.style.animation = 'slide-in-left 0.5s ease-out reverse';
+                    setTimeout(() => errorMsg.remove(), 500);
+                }, 3000);
+            }
+
+            return isValid;
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}%`;
+            
+            // Add pulse animation to progress bar
+            progressBar.style.animation = 'pulse 0.5s ease-in-out';
+            setTimeout(() => {
+                progressBar.style.animation = '';
+            }, 500);
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        // Enhanced form submission
+        document.getElementById('validation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateCurrentStep()) {
+                analyzeIdea();
+            }
+        });
+
+        function analyzeIdea() {
+            const ideaData = {
+                name: document.getElementById('idea-name').value,
+                description: document.getElementById('idea-description').value,
+                sector: document.getElementById('sector').value,
+                targetAudience: document.getElementById('target-audience').value,
+                problem: document.getElementById('problem-solved').value,
+                marketSize: document.getElementById('market-size').value,
+                competitors: document.getElementById('competitors').value,
+                advantage: document.getElementById('competitive-advantage').value,
+                revenueModel: document.getElementById('revenue-model').value,
+                budget: document.getElementById('initial-budget').value,
+                timeToMarket: document.getElementById('time-to-market').value
+            };
+
+            // Enhanced loading state
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerHTML = '<span class="loading-dots">🔄 Analyse en cours</span>';
+            submitBtn.disabled = true;
+            submitBtn.style.animation = 'pulse 1s ease-in-out infinite';
+
+            // Simulate analysis delay with progress
+            let analysisProgress = 0;
+            const analysisInterval = setInterval(() => {
+                analysisProgress += Math.random() * 15;
+                if (analysisProgress >= 100) {
+                    analysisProgress = 100;
+                    clearInterval(analysisInterval);
+                    
+                    setTimeout(() => {
+                        const analysis = performAnalysis(ideaData);
+                        showResults(analysis, ideaData);
+                        
+                        // Reset button
+                        submitBtn.innerHTML = '<span class="icon-wiggle inline-block mr-3">🚀</span> Analyser mon idée';
+                        submitBtn.disabled = false;
+                        submitBtn.style.animation = '';
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        function performAnalysis(data) {
+            // Enhanced AI analysis simulation
+            let score = 5.0;
+            let factors = [];
+
+            // Market size impact
+            if (data.marketSize === 'international') {
+                score += 1.5;
+                factors.push({
+                    title: "Marché international identifié",
+                    description: "Votre idée cible un marché de grande envergure avec un potentiel de croissance exceptionnel.",
+                    impact: "positive"
+                });
+            } else if (data.marketSize === 'national') {
+                score += 1.0;
+                factors.push({
+                    title: "Marché national solide",
+                    description: "Vous visez un marché national avec de bonnes opportunités de développement.",
+                    impact: "positive"
+                });
+            } else if (data.marketSize === 'regional') {
+                score += 0.5;
+            }
+
+            // Revenue model impact
+            if (['subscription', 'marketplace', 'commission'].includes(data.revenueModel)) {
+                score += 1.2;
+                factors.push({
+                    title: "Modèle économique récurrent",
+                    description: "Votre modèle de revenus récurrents est très attractif et assure une stabilité financière.",
+                    impact: "positive"
+                });
+            } else if (['freemium', 'advertising'].includes(data.revenueModel)) {
+                score += 0.8;
+                factors.push({
+                    title: "Modèle de monétisation moderne",
+                    description: "Votre approche freemium/publicitaire peut générer une large base d'utilisateurs.",
+                    impact: "positive"
+                });
+            }
+
+            // Competition analysis
+            if (data.advantage && data.advantage.length > 50) {
+                score += 1.0;
+                factors.push({
+                    title: "Différenciation claire",
+                    description: "Vous avez identifié des avantages concurrentiels solides qui vous distinguent sur le marché.",
+                    impact: "positive"
+                });
+            }
+
+            // Problem validation
+            if (data.problem && data.problem.length > 50) {
+                score += 0.8;
+                factors.push({
+                    title: "Problème bien articulé",
+                    description: "Le problème que vous résolvez est clairement défini et semble répondre à un besoin réel.",
+                    impact: "positive"
+                });
+            }
+
+            // Target audience
+            if (data.targetAudience && data.targetAudience.length > 30) {
+                score += 0.6;
+                factors.push({
+                    title: "Cible bien définie",
+                    description: "Votre segmentation client est précise, facilitant les stratégies marketing ciblées.",
+                    impact: "positive"
+                });
+            }
+
+            // Add challenges and recommendations
+            factors.push({
+                title: "Validation terrain recommandée",
+                description: "Il sera crucial de tester votre concept auprès de vrais utilisateurs pour valider les hypothèses.",
+                impact: "neutral"
+            });
+
+            if (!data.competitors || data.competitors.length < 20) {
+                score -= 0.3;
+                factors.push({
+                    title: "Analyse concurrentielle à approfondir",
+                    description: "Une étude plus détaillée de la concurrence vous aiderait à mieux vous positionner.",
+                    impact: "negative"
+                });
+            }
+
+            if (!data.marketSize) {
+                score -= 0.4;
+                factors.push({
+                    title: "Taille de marché à préciser",
+                    description: "Définir plus précisément la taille de votre marché cible améliorerait votre stratégie.",
+                    impact: "negative"
+                });
+            }
+
+            // Ensure score is within bounds
+            score = Math.max(1, Math.min(10, score));
+
+            return {
+                score: Math.round(score * 10) / 10,
+                factors: factors,
+                recommendations: generateRecommendations(data, score),
+                status: score >= 7 ? 'validated' : score >= 5 ? 'pending' : 'rejected'
+            };
+        }
+
+        function generateRecommendations(data, score) {
+            const recommendations = [];
+
+            if (score >= 7) {
+                recommendations.push("🚀 Excellent ! Votre idée a un potentiel exceptionnel. Commencez par développer un MVP (Produit Minimum Viable).");
+                recommendations.push("💡 Testez rapidement votre concept auprès d'un groupe restreint de clients cibles pour valider vos hypothèses.");
+                recommendations.push("📊 Définissez des KPIs précis pour mesurer votre progression et ajuster votre stratégie.");
+                recommendations.push("💰 Préparez un business plan détaillé pour séduire d'éventuels investisseurs.");
+            } else if (score >= 5) {
+                recommendations.push("⚡ Votre idée a du potentiel mais nécessite des améliorations stratégiques.");
+                recommendations.push("🔍 Approfondissez votre étude de marché et analysez plus finement la concurrence.");
+                recommendations.push("🎯 Affinez votre proposition de valeur unique pour mieux vous différencier.");
+                recommendations.push("👥 Précisez davantage votre cible et leurs besoins spécifiques.");
+            } else {
+                recommendations.push("🤔 Votre idée nécessite une refonte importante avant d'être viable.");
+                recommendations.push("📋 Reconsidérez le problème fondamental que vous voulez résoudre.");
+                recommendations.push("💭 Explorez d'autres angles d'approche ou segments de marché.");
+                recommendations.push("🔄 Pivotez vers une solution plus adaptée aux besoins identifiés.");
+            }
+
+            return recommendations;
+        }
+
+        function showResults(analysis, ideaData) {
+            currentIdea = { ...ideaData, ...analysis, id: Date.now(), date: new Date().toISOString().split('T')[0] };
+            
+            // Update modal content with enhanced styling
+            document.getElementById('final-score').textContent = analysis.score;
+            document.getElementById('result-emoji').textContent = analysis.score >= 7 ? '🎉' : analysis.score >= 5 ? '⚡' : '🤔';
+            document.getElementById('score-label').textContent = 
+                analysis.score >= 7 ? 'Potentiel exceptionnel' : 
+                analysis.score >= 5 ? 'Potentiel à développer' : 'Nécessite des améliorations';
+
+            // Enhanced results display
+            const resultsContainer = document.getElementById('analysis-results');
+            resultsContainer.innerHTML = `
+                <div class="glass-morphism rounded-2xl p-8 mb-8">
+                    <h3 class="text-2xl font-black text-gray-900 mb-6 flex items-center">
+                        <span class="icon-bounce inline-block mr-3">📋</span> Résumé de votre idée
+                    </h3>
+                    <p class="text-gray-700 text-lg leading-relaxed"><strong class="holographic-text">${ideaData.name}</strong> - ${ideaData.description}</p>
+                </div>
+
+                <div class="space-y-6 mb-8">
+                    <h3 class="text-2xl font-black text-gray-900 flex items-center">
+                        <span class="icon-spin inline-block mr-3">🔍</span> Facteurs d'analyse
+                    </h3>
+                    ${analysis.factors.map((factor, index) => `
+                        <div class="flex items-start space-x-4 p-6 rounded-2xl premium-shadow ${
+                            factor.impact === 'positive' ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200' :
+                            factor.impact === 'negative' ? 'bg-gradient-to-r from-red-50 to-pink-50 border-2 border-red-200' :
+                            'bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200'
+                        }" style="animation: fade-in-up 0.6s ease-out ${index * 0.1}s both">
+                            <span class="text-2xl ${factor.impact === 'positive' ? 'icon-bounce' : factor.impact === 'negative' ? 'icon-wiggle' : 'icon-float'}">
+                                ${factor.impact === 'positive' ? '✅' : factor.impact === 'negative' ? '⚠️' : 'ℹ️'}
+                            </span>
+                            <div>
+                                <h4 class="font-black text-gray-900 text-lg mb-2">${factor.title}</h4>
+                                <p class="text-gray-700 leading-relaxed">${factor.description}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-8 border-2 border-purple-200 premium-shadow">
+                    <h3 class="text-2xl font-black text-gray-900 mb-6 flex items-center">
+                        <span class="icon-wiggle inline-block mr-3">💡</span> Recommandations stratégiques
+                    </h3>
+                    <ul class="space-y-4">
+                        ${analysis.recommendations.map((rec, index) => `
+                            <li class="flex items-start space-x-3" style="animation: slide-in-left 0.6s ease-out ${index * 0.1}s both">
+                                <span class="text-purple-600 mt-1 font-black text-lg">•</span>
+                                <span class="text-gray-700 leading-relaxed font-medium">${rec}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            // Show modal with animation
+            const modal = document.getElementById('results-modal');
+            modal.classList.remove('hidden');
+            modal.style.animation = 'fade-in-up 0.5s ease-out';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('results-modal');
+            modal.style.animation = 'fade-in-up 0.3s ease-out reverse';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function saveIdea() {
+            if (currentIdea) {
+                ideas.push(currentIdea);
+                localStorage.setItem('bizgo-ideas', JSON.stringify(ideas));
+                
+                // Show success notification
+                const successMsg = document.createElement('div');
+                successMsg.className = 'fixed top-4 right-4 bg-green-500 text-white px-8 py-4 rounded-2xl font-bold z-50 premium-shadow';
+                successMsg.innerHTML = '<span class="icon-bounce inline-block mr-2">💾</span> Idée sauvegardée avec succès !';
+                successMsg.style.animation = 'slide-in-right 0.5s ease-out';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => {
+                    successMsg.style.animation = 'slide-in-left 0.5s ease-out reverse';
+                    setTimeout(() => successMsg.remove(), 500);
+                }, 3000);
+                
+                updateStats();
+                closeModal();
+                resetForm();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('validation-form').reset();
+            currentStep = 1;
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index === 0) {
+                    step.classList.remove('hidden');
+                    step.style.transform = 'translateX(0)';
+                    step.style.opacity = '1';
+                } else {
+                    step.classList.add('hidden');
+                }
+            });
+            updateProgress();
+            updateButtons();
+        }
+
+        // Enhanced ideas list functions
+        function loadIdeasList() {
+            filterIdeas('all');
+        }
+
+        function filterIdeas(status) {
+            const filteredIdeas = status === 'all' ? ideas : ideas.filter(idea => idea.status === status);
+            const container = document.getElementById('ideas-grid');
+            
+            // Update filter tabs with animation
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active', 'bg-purple-600', 'text-white');
+                tab.classList.add('text-gray-400');
+            });
+            
+            if (event && event.target) {
+                event.target.classList.add('active', 'bg-purple-600', 'text-white');
+                event.target.classList.remove('text-gray-400');
+            }
+
+            container.innerHTML = filteredIdeas.map((idea, index) => `
+                <div class="premium-card rounded-3xl shadow-2xl p-8 premium-hover" style="animation: fade-in-up 0.6s ease-out ${index * 0.1}s both">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-black text-white">${idea.name}</h3>
+                        <span class="glass-morphism px-4 py-2 rounded-full text-sm font-black ${getStatusColor(idea.status)}">${getStatusBadge(idea.status)}</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">${idea.description}</p>
+                    <div class="space-y-3 mb-6">
+                        <p class="text-sm text-gray-400 font-semibold"><strong>Secteur:</strong> ${getSectorName(idea.sector)}</p>
+                        <p class="text-sm text-gray-400 font-semibold"><strong>Cible:</strong> ${idea.targetAudience || 'Non définie'}</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-400 font-bold">${formatDate(idea.date)}</span>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-2xl font-black holographic-text">${idea.score}/10</span>
+                            <button onclick="deleteIdea(${idea.id})" class="text-red-400 hover:text-red-300 text-lg transition-colors duration-300 icon-wiggle">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (filteredIdeas.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <div class="text-8xl mb-8 icon-bounce">💡</div>
+                        <h3 class="text-3xl font-black holographic-text mb-4">Aucune idée trouvée</h3>
+                        <p class="text-xl text-gray-300 mb-8 font-medium">Commencez par analyser votre première idée business révolutionnaire !</p>
+                        <button onclick="showSection('validation')" class="premium-button text-white px-12 py-4 rounded-2xl font-bold text-lg">
+                            <span class="icon-wiggle inline-block mr-2">➕</span> Créer une idée
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function deleteIdea(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette idée ?')) {
+                ideas = ideas.filter(idea => idea.id !== id);
+                localStorage.setItem('bizgo-ideas', JSON.stringify(ideas));
+                loadIdeasList();
+                updateStats();
+                
+                // Show deletion notification
+                const deleteMsg = document.createElement('div');
+                deleteMsg.className = 'fixed top-4 right-4 bg-red-500 text-white px-8 py-4 rounded-2xl font-bold z-50 premium-shadow';
+                deleteMsg.innerHTML = '<span class="icon-wiggle inline-block mr-2">🗑️</span> Idée supprimée';
+                deleteMsg.style.animation = 'slide-in-right 0.5s ease-out';
+                document.body.appendChild(deleteMsg);
+                
+                setTimeout(() => {
+                    deleteMsg.style.animation = 'slide-in-left 0.5s ease-out reverse';
+                    setTimeout(() => deleteMsg.remove(), 500);
+                }, 2000);
+            }
+        }
+
+        // Utility functions
+        function getStatusBadge(status) {
+            const badges = {
+                'validated': '✅ Validée',
+                'pending': '⚠️ À améliorer',
+                'rejected': '❌ Non viable'
+            };
+            return badges[status] || status;
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'validated': 'text-green-300 bg-green-500/20',
+                'pending': 'text-yellow-300 bg-yellow-500/20',
+                'rejected': 'text-red-300 bg-red-500/20'
+            };
+            return colors[status] || 'text-gray-300 bg-gray-500/20';
+        }
+
+        function getSectorName(sector) {
+            const sectors = {
+                'tech': 'Technologie',
+                'ecommerce': 'E-commerce',
+                'service': 'Services',
+                'food': 'Alimentation',
+                'health': 'Santé',
+                'education': 'Éducation',
+                'finance': 'Finance',
+                'other': 'Autre'
+            };
+            return sectors[sector] || sector;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        // Initialize app with enhanced animations
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+            updateProgress();
+            updateButtons();
+            
+            // Add smooth scrolling
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Add intersection observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fade-in-up 0.8s ease-out forwards';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all animated elements
+            document.querySelectorAll('.premium-hover, .premium-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            
+            if (e.key === 'Enter' && e.ctrlKey) {
+                const activeSection = document.querySelector('.section:not(.hidden)');
+                if (activeSection && activeSection.id === 'validation') {
+                    if (currentStep < totalSteps) {
+                        nextStep();
+                    } else {
+                        document.getElementById('validation-form').dispatchEvent(new Event('submit'));
+                    }
+                }
+            }
+        });
+
+        // Add smooth transitions between sections
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.className = 'absolute inset-0 bg-purple-400 rounded-full opacity-30 scale-0';
+                ripple.style.animation = 'scale-in 0.3s ease-out';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 300);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976e0e8166bfe099',t:'MTc1NjQ5MTU2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
